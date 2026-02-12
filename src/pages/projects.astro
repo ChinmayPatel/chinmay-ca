@@ -1,0 +1,85 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+
+const meta = {
+	description: "My projects and companies: PERCS, BlockX Labs, and more.",
+	title: "Projects",
+};
+
+const projects = [
+	{
+		name: "PERCS",
+		role: "CEO & Co-Founder",
+		period: "2021 - 2025",
+		description: "NFT marketing suite and onchain messaging platform. Raised $4.5M seed, achieved $10M+ in NFT sales, scaled to 25k daily messages at peak.",
+		highlights: [
+			"Raised $4.5M USD seed round",
+			"$10M+ in NFT sales for brands",
+			"25k daily messages at peak",
+			"Led team of 10+ engineers",
+		],
+	},
+	{
+		name: "BlockX Labs",
+		role: "CEO & Co-Founder",
+		period: "2015 - 2021",
+		description: "Full-service software agency serving enterprises and blockchain protocols. Bootstrapped to $1.5M ARR with 15+ specialized engineers.",
+		highlights: [
+			"$1.5M ARR bootstrapped",
+			"15+ specialized engineers",
+			"Clients: Deloitte, RBC, Shopify",
+			"Protocols: Polkadot, AION, Moloch DAO, 30+ projects",
+		],
+	},
+	{
+		name: "Dossiya",
+		role: "CTO",
+		period: "2012 - 2014",
+		description: "Full-stack development and team leadership. Built core application using PHP Laravel, Angular JS, REST APIs. Managed team of 4 developers and designers.",
+		highlights: [
+			"Led full-stack development",
+			"Integrated with 7 major APIs",
+			"Built and mentored team of 4",
+			"Managed client lifecycle",
+		],
+	},
+	{
+		name: "Mozilla Thunderbird",
+		role: "Open Source Developer",
+		period: "2008 - 2009",
+		description: "Introduced Attachment Reminder feature to Mozilla Thunderbird. Used by 6M+ users globally.",
+		highlights: [
+			"6M+ users globally",
+			"Featured in production",
+			"Prevents forgotten attachments",
+		],
+	},
+];
+---
+
+<PageLayout meta={meta}>
+	<h1 class="title mb-12">Projects</h1>
+	<div class="space-y-12">
+		{
+			projects.map((project) => (
+				<div class="border-l-4 border-accent pl-6">
+					<div class="flex flex-col gap-1">
+						<h2 class="title text-2xl">{project.name}</h2>
+						<p class="text-sm text-gray-500">
+							{project.role} • {project.period}
+						</p>
+					</div>
+					<p class="mt-4 mb-4 text-base">{project.description}</p>
+					<ul class="space-y-2">
+						{project.highlights.map((highlight) => (
+							<li class="flex items-start gap-3">
+								<span class="text-accent mt-1">▸</span>
+								<span class="text-sm">{highlight}</span>
+							</li>
+						))}
+					</ul>
+				</div>
+			))
+		}
+	</div>
+</PageLayout>
